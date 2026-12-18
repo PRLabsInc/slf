@@ -15,7 +15,7 @@ export CARGO_TARGET_DIR="$PWD/target/package"
 export CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=$HOME=/home"$'\x1f'"--remap-path-prefix=$PWD=/slf"
 cargo build --release
 
-rm -rf "$APP" "$DMG" "$DIST/stage-dmg" "$DIST/rw.dmg"
+rm -rf "$APP" "$DMG" "$DIST/stage-dmg"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$CARGO_TARGET_DIR/release/slf" "$APP/Contents/MacOS/slf"
 cp assets/brand/slf.icns "$APP/Contents/Resources/slf.icns"
@@ -92,8 +92,10 @@ ln -s /Applications "$STAGE/Applications"
 cp assets/installer/background.tiff "$STAGE/.background/background.tiff"
 cp assets/brand/slf.icns "$STAGE/.VolumeIcon.icns"
 
-hdiutil create -quiet -srcfolder "$STAGE" -volname "$VOL" -fs HFS+ -format UDRW -size 200m "$DIST/rw.dmg"
-DEV=$(hdiutil attach -readwrite -noverify -noautoopen "$DIST/rw.dmg" | awk '/Apple_HFS/ {print $1}')
+RWDIR=$(mktemp -d /private/tmp/slf-dmg.XXXXXX)
+RW="$RWDIR/rw.dmg"
+hdiutil create -quiet -srcfolder "$STAGE" -volname "$VOL" -fs HFS+ -format UDRW -size 200m "$RW"
+DEV=$(hdiutil attach -readwrite -noverify -noautoopen "$RW" | awk '/Apple_HFS/ {print $1}')
 MNT="/Volumes/$VOL"
 SetFile -a C "$MNT" 2>/dev/null || xattr -wx com.apple.FinderInfo "0000000000000000040000000000000000000000000000000000000000000000" "$MNT"
 osascript <<OSA
@@ -124,8 +126,8 @@ done
 grep -q pBBk "$MNT/.DS_Store" || { echo "Finder didn't save the installer layout"; hdiutil detach -quiet "$DEV"; exit 1; }
 sync
 hdiutil detach -quiet "$DEV"
-hdiutil convert -quiet "$DIST/rw.dmg" -format UDZO -imagekey zlib-level=9 -o "$DMG"
-rm -rf "$DIST/rw.dmg" "$STAGE"
+hdiutil convert -quiet "$RW" -format UDZO -imagekey zlib-level=9 -o "$DMG"
+rm -rf "$RWDIR" "$STAGE"
 if [ -n "${SLF_SIGN_ID:-}" ]; then
   codesign --force --timestamp --sign "$SLF_SIGN_ID" "$DMG"
   if [ -n "${SLF_NOTARY_PROFILE:-}" ]; then
