@@ -143,7 +143,7 @@
         <ul class="cells cells--3">
           <li><h3>No account</h3><p>slf never asks who you are. No sign-up, no key.</p></li>
           <li><h3>Works offline</h3><p>Reading, finding and writing all run on your Mac. Pull the cable and it keeps going.</p></li>
-          <li><h3>Two calls out</h3><p>A check for a new version of slf, and the model downloads you start. Nothing you wrote rides along.</p></li>
+          <li><h3>Two calls out</h3><p>A check for a new version of slf, and downloads of the models it runs. Nothing you wrote rides along.</p></li>
           <li><h3>Your key, your call</h3><p>slf runs its own model on your Mac. It only talks to an outside AI service if you add your own API key in Settings.</p></li>
           <li><h3>See what it read</h3><p>What slf read shows every document and how it was filed. Delete any of it, any time.</p></li>
           <li><h3>Yours to keep</h3><p>Everything slf read stays in a folder on your Mac. Delete the app and it is still yours.</p></li>
@@ -156,7 +156,7 @@
       <div class="wrap faq-grid">
         <h2 id="faq-title">FAQ</h2>
         <div class="faq">
-          <details><summary>Does anything I wrote leave my Mac?</summary><p>No. slf reads, finds and writes on your Mac. The only calls the app makes are a check for a new version and the model downloads you start yourself, unless you choose to add your own API key in Settings.</p></details>
+          <details><summary>Does anything I wrote leave my Mac?</summary><p>No. slf reads, finds and writes on your Mac. On its own, the app only checks for a new version and downloads the models it runs. It talks to an outside AI service only if you add your own API key in Settings, and opens a web page only when you paste its link.</p></details>
           <details><summary>Do I need an account?</summary><p>No. There is no account and no key, and slf asks nothing about you.</p></details>
           <details><summary>What can it read?</summary><p>PDFs, scans, Word documents, spreadsheets, slides, notes and Markdown, plus Mail, Messages and Apple Notes if you turn them on. You pick the folders.</p></details>
           <details><summary>How long does the first read take?</summary><p>Filing by year, label and series takes seconds. Reading each document closely takes about ten seconds apiece on a 16 GB Mac, so a large library fills in over a few hours in the background. You can ask questions the whole time.</p></details>
@@ -164,6 +164,7 @@
           <details><summary>Can I see and delete what it read?</summary><p>Yes. What slf read lists every document and the facts slf kept from it. Delete any part of it whenever you like.</p></details>
           <details><summary>Which Macs does slf run on?</summary><p>An Apple silicon Mac with 16 GB memory or more, on macOS 14 or later. slf checks the Mac and recommends a model that fits it. In Settings you can cap how much memory and processor slf may use, like you would for any heavy app.</p></details>
           <details><summary>Which models does slf use?</summary><p>Answers come from Qwen 3.8 Distill. The talk button uses Cohere Transcribe 2 to turn your voice into text. Both run on your Mac. slf always shows the model it recommends for your Mac first. If you already run models in Ollama, slf finds them and can use those instead.</p></details>
+          <details><summary>Is slf open source?</summary><p>Yes. The code is on <a href="https://github.com/PRLabsInc/slf">GitHub</a> under the Apache License 2.0, so you can read exactly what slf does with your files, or build it yourself.</p></details>
           <details><summary>Does slf cost anything?</summary><p>No. slf is free to download and use. There is no key, no trial and no account.</p></details>
         </div>
       </div>
@@ -186,9 +187,10 @@
       <nav aria-label="Footer">
         <a href="/terms/">Terms</a>
         <a href="/privacy/">Privacy</a>
+        <a href="https://github.com/PRLabsInc/slf">Source</a>
         <a href="https://prlabs.si/?topic=slf#contact">Contact</a>
       </nav>
-      <span>&copy; 2026 prlabs, Inc. All rights reserved.</span>
+      <span>&copy; 2026 prlabs, Inc. Open source under Apache 2.0.</span>
     </div>
   </footer>
 </body>
