@@ -1,0 +1,20 @@
+/target
+/.venv
+.DS_Store
+
+
+# Added by cargo
+#
+# already existing elements were commented out
+
+#/target
+*.key
+/dist
+/shots
+*.pk8
+.env
+/.wrangler
+__pycache__/
+*.pyc
+/vendor/ocr/bin/
+/vendor/ocr/tessdata/

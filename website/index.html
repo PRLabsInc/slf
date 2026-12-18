@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>slf: your own AI, trained on you</title>
+  <meta name="description" content="slf is a Mac app that reads your documents, mail and messages, knows what is in them, and finds anything when you ask. No account. Works offline. Nothing leaves the Mac.">
+  <link rel="canonical" href="https://slf.prlabs.si/">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="slf">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://slf.prlabs.si/">
+  <meta property="og:title" content="slf: your own AI, trained on you">
+  <meta property="og:description" content="A Mac app that reads your documents, mail and messages and finds anything when you ask. No account. Nothing leaves the Mac.">
+  <meta property="og:image" content="https://slf.prlabs.si/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="slf: your own AI, trained on you.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="slf: your own AI, trained on you">
+  <meta name="twitter:description" content="A Mac app that reads your documents, mail and messages and finds anything when you ask. No account. Nothing leaves the Mac.">
+  <meta name="twitter:image" content="https://slf.prlabs.si/images/share.png">
+  <meta name="twitter:image:alt" content="slf: your own AI, trained on you.">
+  <link rel="icon" href="/favicon.svg?v=17" type="image/svg+xml">
+  <link rel="icon" href="/images/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/site.css?v=32">
+  <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" src="/hero.js?v=22"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="slf home"><img src="/logo.svg?v=17" width="44" height="34" alt="slf"></a>
+      <nav aria-label="Primary">
+        <a class="wide" href="#reads">What it reads</a>
+        <a class="wide" href="#life">Coming up</a>
+        <a class="wide" href="#private">Privacy</a>
+        <a class="wide" href="#faq">FAQ</a>
+        <a class="button button--sm" href="/download/arm64" rel="nofollow" aria-label="Download slf for Mac">Download for <svg class="apple" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <h1 id="hero-title">Your own AI,<br><em>trained on you.</em></h1>
+        <p class="lead">slf reads your files, mail and messages. Ask, and it finds anything in seconds. Works offline. Nothing ever leaves your Mac.</p>
+        <p class="sub">Free. No account.</p>
+        <div class="actions">
+          <a class="button" href="/download/arm64" rel="nofollow" aria-label="Download slf for Mac">Download for <svg class="apple" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a>
+        </div>
+        <p class="small" id="fits">For Macs with Apple silicon and 16 GB memory or more.</p>
+        <canvas class="scene" aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+    <section class="section intro" aria-labelledby="intro-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="intro-title">Ask it like you would <em>ask a person.</em></h2>
+          <p class="lead">Type a question in plain words, or just say it. slf answers from your own papers and shows the files it came from. If one of them doesn’t belong, remove it with a click and slf leaves it out.</p>
+          <ul class="models" aria-label="The models slf runs on your Mac">
+            <li><img src="/images/qwen.svg?v=1" width="28" height="28" alt=""><span><strong>Qwen 3.8 Distill</strong><small>Answers your questions</small></span></li>
+            <li><img src="/images/cohere.svg?v=1" width="28" height="28" alt=""><span><strong>Cohere Transcribe 2</strong><small>Hears your voice</small></span></li>
+          </ul>
+        </div>
+        <figure class="hero-shot">
+          <a class="frame" href="/images/chat-dark.webp?v=3" aria-label="Open the full-size picture"><img src="/images/chat-dark.webp?v=3" width="2240" height="1520" loading="lazy" alt="slf answering “When does my car insurance expire?” with “Your current Kestrel E4 auto insurance expires on 20 December 2026” and the four files it used."></a>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="reads" aria-labelledby="reads-title">
+      <div class="wrap">
+        <h2 id="reads-title" class="head">Point it at <em>your files.</em></h2>
+        <ul class="cells cells--3">
+          <li><h3>Pick a folder</h3><p>Or your whole Mac. slf reads every document where it sits. Nothing is moved or copied out.</p></li>
+          <li><h3>It files them for you</h3><p>By year, by label, and into a series when a name keeps repeating.</p></li>
+          <li><h3>Ask anything</h3><p>slf answers from your own files, mail and messages, and shows the documents behind each answer.</p></li>
+        </ul>
+        <div class="steps">
+          <div class="step">
+            <div class="step-text">
+              <h3>A library that <em>sorts itself.</em></h3>
+              <p>Your documents charted year by year, then grouped by label, year and folder. Find any of them by a name, a client, a year or a word inside.</p>
+              <p class="mono">Invoice 12 · Tax return 5 · Contract 3</p>
+            </div>
+            <figure class="feature-shot">
+              <a class="frame" href="/images/library-dark.webp?v=2" aria-label="Open the full-size picture"><img src="/images/library-dark.webp?v=2" width="2240" height="1520" loading="lazy" decoding="async" alt="The Library page: documents charted year by year, then grouped by label, year and folder."></a>
+            </figure>
+          </div>
+          <div class="step">
+            <div class="step-text">
+              <h3>No setup. <em>It just says hello.</em></h3>
+              <p>Open slf and it starts talking. Tell it what to read by typing, clicking or speaking, and it gets to work while you watch.</p>
+              <p class="mono">your documents · just one folder</p>
+            </div>
+            <figure class="feature-shot">
+              <a class="frame" href="/images/hello-dark.webp?v=3" aria-label="Open the full-size picture"><img src="/images/hello-dark.webp?v=3" width="2240" height="1520" loading="lazy" decoding="async" alt="The first time slf opens: “Hi, I’m slf. I live on this Mac, and nothing you show me ever leaves it. What should I read first: your documents, or just one folder?”"></a>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="life" aria-labelledby="life-title">
+      <div class="wrap">
+        <h2 id="life-title" class="head">It knows <em>what’s coming up.</em></h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-text">
+              <h3>Renewals and due dates, <em>just ask.</em></h3>
+              <p>slf pulls the dates out of your own policies, contracts and bills. Open Life and it lists what is due next, with the file behind each date. Or just ask.</p>
+              <p class="mono">Kestrel E4 auto policy · 20 Dec 2026</p>
+            </div>
+            <figure class="feature-shot">
+              <a class="frame" href="/images/coming-up-dark.webp?v=3" aria-label="Open the full-size picture"><img src="/images/coming-up-dark.webp?v=3" width="2240" height="1520" loading="lazy" decoding="async" alt="The Life page: “Coming up” lists the next due dates, starting with the auto policy on 20 December 2026, each with the file it came from."></a>
+            </figure>
+          </div>
+          <div class="step step--panel">
+            <div class="step-text">
+              <h3>Ask from <em>any app.</em></h3>
+              <p>Press Control, Option and Space in any app and this panel drops in over your work. Type or say a question about your files without leaving what you’re doing, or select some text and have slf rewrite it the way you write.</p>
+              <p class="mono">Write it like me · Reply as me · Ask my files</p>
+              <div class="keys" aria-label="Control Option Space"><kbd><span>⌃</span>control</kbd><kbd><span>⌥</span>option</kbd><kbd class="space"></kbd></div>
+            </div>
+            <figure class="panel-shot">
+              <img src="/images/panel-dark.webp?v=4" width="840" height="1120" loading="lazy" alt="The slf quick panel floating over another app: a spoken question about car insurance, the answer “Your car insurance expires on 20 December 2026”, and the files behind it.">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="private" aria-labelledby="private-title">
+      <div class="wrap">
+        <h2 id="private-title" class="head">What leaves <em>this Mac.</em></h2>
+        <ul class="cells cells--3">
+          <li><h3>No account</h3><p>slf never asks who you are. No sign-up, no key.</p></li>
+          <li><h3>Works offline</h3><p>Reading, finding and writing all run on your Mac. Pull the cable and it keeps going.</p></li>
+          <li><h3>Two calls out</h3><p>A check for a new version of slf, and the model downloads you start. Nothing you wrote rides along.</p></li>
+          <li><h3>Your key, your call</h3><p>slf runs its own model on your Mac. It only talks to an outside AI service if you add your own API key in Settings.</p></li>
+          <li><h3>See what it read</h3><p>What slf read shows every document and how it was filed. Delete any of it, any time.</p></li>
+          <li><h3>Yours to keep</h3><p>Everything slf read stays in a folder on your Mac. Delete the app and it is still yours.</p></li>
+        </ul>
+        <p class="fine">Nothing you wrote or saved leaves your Mac. It learns from you. It stays with you.</p>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <h2 id="faq-title">FAQ</h2>
+        <div class="faq">
+          <details><summary>Does anything I wrote leave my Mac?</summary><p>No. slf reads, finds and writes on your Mac. The only calls the app makes are a check for a new version and the model downloads you start yourself, unless you choose to add your own API key in Settings.</p></details>
+          <details><summary>Do I need an account?</summary><p>No. There is no account and no key, and slf asks nothing about you.</p></details>
+          <details><summary>What can it read?</summary><p>PDFs, scans, Word documents, spreadsheets, slides, notes and Markdown, plus Mail, Messages and Apple Notes if you turn them on. You pick the folders.</p></details>
+          <details><summary>How long does the first read take?</summary><p>Filing by year, label and series takes seconds. Reading each document closely takes about ten seconds apiece on a 16 GB Mac, so a large library fills in over a few hours in the background. You can ask questions the whole time.</p></details>
+          <details><summary>Can it make things up about my life?</summary><p>slf answers only from your own files, mail and messages, and shows the documents behind each answer so you can open them and check. If a document doesn’t belong in an answer, remove it with one click and slf stops using it for that question. When it can’t find something, it says so.</p></details>
+          <details><summary>Can I see and delete what it read?</summary><p>Yes. What slf read lists every document and the facts slf kept from it. Delete any part of it whenever you like.</p></details>
+          <details><summary>Which Macs does slf run on?</summary><p>An Apple silicon Mac with 16 GB memory or more, on macOS 14 or later. slf checks the Mac and recommends a model that fits it. In Settings you can cap how much memory and processor slf may use, like you would for any heavy app.</p></details>
+          <details><summary>Which models does slf use?</summary><p>Answers come from Qwen 3.8 Distill. The talk button uses Cohere Transcribe 2 to turn your voice into text. Both run on your Mac. slf always shows the model it recommends for your Mac first. If you already run models in Ollama, slf finds them and can use those instead.</p></details>
+          <details><summary>Does slf cost anything?</summary><p>No. slf is free to download and use. There is no key, no trial and no account.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="wrap">
+        <h2 id="cta-title">Your own AI, <em>trained on you.</em></h2>
+        <p class="lead">Download it, point it at a folder, and ask. The first setup takes a few minutes, then it is yours.</p>
+        <div class="actions">
+          <a class="button" href="/download/arm64" rel="nofollow" aria-label="Download slf for Mac">Download for <svg class="apple" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="prlabs-link" href="https://prlabs.si/" aria-label="prlabs home"><svg class="prlabs-logo" viewBox="0 0 746 256" fill="currentColor" role="img" aria-label="prlabs" xmlns="http://www.w3.org/2000/svg"><path d="M745.225 171.9C745.225 181.3 741.925 189.3 735.325 195.9C728.925 202.3 721.125 205.5 711.925 205.5H670.225C661.025 205.5 653.125 202.3 646.525 195.9C639.925 189.3 636.625 181.3 636.625 171.9V159.6C636.625 155.8 637.925 152.6 640.525 150C643.325 147.2 646.625 145.8 650.425 145.8H658.825C662.625 145.8 665.825 147.2 668.425 150C671.025 152.6 672.325 155.8 672.325 159.6V166.2C672.325 168.8 673.725 170.1 676.525 170.1H705.625C706.625 170.1 707.525 169.7 708.325 168.9C709.325 168.1 709.825 167.2 709.825 166.2V155.1C709.825 153.5 709.025 152.4 707.425 151.8L663.925 138C655.925 135.2 649.325 130.4 644.125 123.6C639.125 116.8 636.625 109.1 636.625 100.5V83.6996C636.625 77.4996 638.125 71.8996 641.125 66.8996C644.325 61.8996 648.425 57.8996 653.425 54.8996C658.425 51.6996 664.025 50.0996 670.225 50.0996H711.925C718.125 50.0996 723.725 51.6996 728.725 54.8996C733.725 57.8996 737.725 61.8996 740.725 66.8996C743.725 71.8996 745.225 77.4996 745.225 83.6996V95.6996C745.225 99.4996 743.925 102.8 741.325 105.6C738.725 108.2 735.525 109.5 731.725 109.5H723.325C719.525 109.5 716.325 108.2 713.725 105.6C711.125 102.8 709.825 99.4996 709.825 95.6996V89.9996C709.825 88.7996 709.325 87.7996 708.325 86.9996C707.525 86.1996 706.625 85.7996 705.625 85.7996H676.525C673.725 85.7996 672.325 87.1996 672.325 89.9996V100.5C672.325 102.5 673.125 103.7 674.725 104.1L718.225 117.9C726.425 120.5 732.925 125.2 737.725 132C742.725 138.8 745.225 146.5 745.225 155.1V171.9Z" /> <path d="M603.217 171.899C603.217 181.299 599.917 189.299 593.317 195.899C586.917 202.299 579.117 205.499 569.917 205.499H528.217C519.017 205.499 511.117 202.299 504.517 195.899C497.917 189.299 494.617 181.299 494.617 171.899V16.4992C494.617 12.4992 495.917 9.19923 498.517 6.59923C501.317 3.99923 504.617 2.69922 508.417 2.69922H516.817C520.617 2.69922 523.817 3.99923 526.417 6.59923C529.017 9.19923 530.317 12.4992 530.317 16.4992V46.4992C530.317 47.4992 530.717 48.3992 531.517 49.1992C532.517 49.7992 533.517 50.0992 534.517 50.0992H569.917C576.117 50.0992 581.717 51.5992 586.717 54.5992C591.717 57.5992 595.717 61.6992 598.717 66.8992C601.717 71.8992 603.217 77.4992 603.217 83.6992V171.899ZM567.817 166.199V89.9992C567.817 87.1992 566.417 85.7992 563.617 85.7992H534.517C533.517 85.7992 532.517 86.1992 531.517 86.9992C530.717 87.7992 530.317 88.7992 530.317 89.9992V166.199C530.317 167.199 530.717 168.099 531.517 168.899C532.517 169.699 533.517 170.099 534.517 170.099H563.617C566.417 170.099 567.817 168.799 567.817 166.199Z" /> <path d="M461.209 171.9C461.209 181.3 457.909 189.3 451.309 195.9C444.909 202.3 437.109 205.5 427.909 205.5H386.209C377.009 205.5 369.109 202.3 362.509 195.9C355.909 189.3 352.609 181.3 352.609 171.9V139.2C352.609 133 354.109 127.5 357.109 122.7C360.309 117.7 364.409 113.7 369.409 110.7C374.409 107.7 380.009 106.2 386.209 106.2H421.609C422.609 106.2 423.509 105.8 424.309 105C425.309 104.2 425.809 103.2 425.809 102V89.9996C425.809 88.7996 425.309 87.7996 424.309 86.9996C423.509 86.1996 422.609 85.7996 421.609 85.7996H386.209C382.409 85.7996 379.109 84.4996 376.309 81.8996C373.709 79.2996 372.409 76.0996 372.409 72.2996V64.1996C372.409 60.1996 373.709 56.8996 376.309 54.2996C379.109 51.4996 382.409 50.0996 386.209 50.0996H427.909C434.109 50.0996 439.709 51.5996 444.709 54.5996C449.709 57.5996 453.709 61.6996 456.709 66.8996C459.709 71.8996 461.209 77.4996 461.209 83.6996V171.9ZM425.809 166.2V145.5C425.809 144.5 425.309 143.6 424.309 142.8C423.509 142 422.609 141.6 421.609 141.6H392.509C391.509 141.6 390.509 142 389.509 142.8C388.709 143.6 388.309 144.5 388.309 145.5V166.2C388.309 167.2 388.709 168.1 389.509 168.9C390.509 169.7 391.509 170.1 392.509 170.1H421.609C422.609 170.1 423.509 169.7 424.309 168.9C425.309 168.1 425.809 167.2 425.809 166.2Z" /> <path d="M319.987 191.699C319.987 195.499 318.587 198.799 315.787 201.599C313.187 204.199 309.987 205.499 306.187 205.499H298.687C289.487 205.499 281.587 202.299 274.987 195.899C268.387 189.299 265.087 181.299 265.087 171.899V16.4992C265.087 12.4992 266.387 9.19923 268.987 6.59923C271.787 3.99923 275.087 2.69922 278.887 2.69922H287.287C291.087 2.69922 294.287 3.99923 296.887 6.59923C299.687 9.19923 301.087 12.4992 301.087 16.4992V166.199C301.087 168.799 302.287 170.099 304.687 170.099H306.187C309.987 170.099 313.187 171.399 315.787 173.999C318.587 176.599 319.987 179.899 319.987 183.899V191.699Z" /> <path d="M232.108 72.2996C232.108 76.0996 230.808 79.2996 228.208 81.8996C225.608 84.4996 222.408 85.7996 218.608 85.7996H182.908C180.308 85.7996 179.008 87.1996 179.008 89.9996V191.7C179.008 195.5 177.608 198.8 174.808 201.6C172.208 204.2 169.008 205.5 165.208 205.5H156.808C153.008 205.5 149.808 204.2 147.208 201.6C144.608 198.8 143.308 195.5 143.308 191.7V83.6996C143.308 77.4996 144.808 71.8996 147.808 66.8996C150.808 61.6996 154.808 57.5996 159.808 54.5996C164.808 51.5996 170.408 50.0996 176.608 50.0996H218.608C222.408 50.0996 225.608 51.4996 228.208 54.2996C230.808 56.8996 232.108 60.1996 232.108 64.1996V72.2996Z" /> <path d="M109.6 171.9C109.6 181.3 106.3 189.3 99.7 195.9C93.3 202.3 85.5 205.5 76.3 205.5H40.9C39.9 205.5 38.9 205.9 37.9 206.7C37.1 207.5 36.7 208.4 36.7 209.4V239.7C36.7 243.5 35.4 246.7 32.8 249.3C30.2 252.1 27 253.5 23.2 253.5H14.8C11 253.5 7.7 252.1 4.9 249.3C2.3 246.7 1 243.5 1 239.7V83.6996C1 77.4996 2.5 71.8996 5.5 66.8996C8.7 61.6996 12.8 57.5996 17.8 54.5996C22.8 51.5996 28.4 50.0996 34.6 50.0996H76.3C82.5 50.0996 88.1 51.5996 93.1 54.5996C98.1 57.5996 102.1 61.6996 105.1 66.8996C108.1 71.8996 109.6 77.4996 109.6 83.6996V171.9ZM74.2 166.2V89.9996C74.2 88.7996 73.7 87.7996 72.7 86.9996C71.9 86.1996 71 85.7996 70 85.7996H40.9C39.9 85.7996 38.9 86.1996 37.9 86.9996C37.1 87.7996 36.7 88.7996 36.7 89.9996V166.2C36.7 167.2 37.1 168.1 37.9 168.9C38.9 169.7 39.9 170.1 40.9 170.1H70C71 170.1 71.9 169.7 72.7 168.9C73.7 168.1 74.2 167.2 74.2 166.2Z" /> <rect width="35" height="30" rx="8" /> <rect x="55" width="50" height="30" rx="8" /> <rect x="126" width="106" height="30" rx="8" /> <rect x="708" y="225.5" width="35" height="30" rx="8" /> <rect x="495" y="225.5" width="193" height="30" rx="8" /></svg></a>
+      <nav aria-label="Footer">
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="https://prlabs.si/?topic=slf#contact">Contact</a>
+      </nav>
+      <span>&copy; 2026 prlabs, Inc. All rights reserved.</span>
+    </div>
+  </footer>
+</body>
+</html>

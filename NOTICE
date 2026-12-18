@@ -1,0 +1,47 @@
+slf
+Copyright 2026 prlabs, Inc.
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party material included in this repository:
+
+- Instrument Serif (website/fonts/instrument-serif.woff2, instrument-serif-italic.woff2)
+  Copyright 2022 The Instrument Serif Project Authors.
+  SIL Open Font License 1.1. See website/fonts/OFL-InstrumentSerif.txt.
+
+- JetBrains Mono (website/fonts/jetbrains-mono.woff2)
+  Copyright 2020 The JetBrains Mono Project Authors.
+  SIL Open Font License 1.1. See website/fonts/OFL-JetBrainsMono.txt.
+
+- Public Sans (website/fonts/public-sans.woff2)
+  Copyright 2015 The Public Sans Project Authors.
+  SIL Open Font License 1.1. See website/fonts/OFL-PublicSans.txt.
+
+- three.js (website/three.module.min.js)
+  Copyright 2010-2023 three.js authors.
+  MIT License.
+
+- Company and product logos under assets/icons and website/images are
+  trademarks of their owners. They are used only to identify those companies
+  and products, and are not covered by the license of this project.
+
+Third-party software that tools/build_ocr.sh builds or downloads, and that
+tools/package.sh places inside the packaged app:
+
+- Tesseract OCR (github.com/tesseract-ocr/tesseract)
+  Apache License 2.0. See vendor/ocr/licenses/tesseract-LICENSE.txt.
+
+- Leptonica (github.com/DanBloomberg/leptonica)
+  BSD 2-Clause License. See vendor/ocr/licenses/leptonica-LICENSE.txt.
+
+- tessdata_best language data (github.com/tesseract-ocr/tessdata_best)
+  Apache License 2.0. See vendor/ocr/licenses/tessdata_best-LICENSE.txt.
+
+The Rust crates slf is built from are listed in Cargo.lock, each under its own
+license.
+
+Language models, speech models and the Python packages used for training are
+downloaded by the app at the user's request and are not part of this
+repository. Each is covered by its own license.
+
+The "slf" name and logo are trademarks of prlabs, Inc.
