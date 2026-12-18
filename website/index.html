@@ -29,9 +29,20 @@
   <link rel="stylesheet" href="/site.css?v=32">
   <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <script type="module" src="/hero.js?v=22"></script>
+  <style>
+    .oss-bar { position: relative; background: var(--accent-ink); color: #fff; font-size: 0.92rem; line-height: 1.3; text-align: center; padding: 0.6rem 2.75rem; }
+    .oss-bar a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,0.6); white-space: nowrap; margin-left: 0.5rem; }
+    .oss-bar a:hover { text-decoration-color: #fff; }
+    .oss-bar svg { width: 0.95em; height: 0.95em; vertical-align: -0.1em; margin-right: 0.3rem; }
+    .oss-bar button { position: absolute; right: 0.6rem; top: 50%; transform: translateY(-50%); width: 2rem; height: 2rem; border: 0; background: none; color: #fff; font-size: 1.25rem; line-height: 1; cursor: pointer; border-radius: 6px; }
+    .oss-bar button:hover { background: rgba(255,255,255,0.16); }
+    .oss-bar[hidden] { display: none; }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="oss-bar" id="oss-bar">slf is open source.<a href="https://github.com/PRLabsInc/slf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg>Star on GitHub &rarr;</a><button type="button" aria-label="Dismiss" onclick="this.parentNode.hidden=true;try{localStorage.setItem('slf-oss-bar','1')}catch(e){}">&times;</button></div>
+  <script>try{if(localStorage.getItem('slf-oss-bar'))document.getElementById('oss-bar').hidden=true}catch(e){}</script>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/" aria-label="slf home"><img src="/logo.svg?v=17" width="44" height="34" alt="slf"></a>
