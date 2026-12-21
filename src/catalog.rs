@@ -99,6 +99,12 @@ fn area_of(text: &str) -> Option<&'static str> {
 }
 
 const PRIVATE: [&str; 6] = ["credentials", "passphrase", "password", "secrets", "private key", "recovery"];
+pub fn is_private(path: &Path, home: &str) -> bool {
+    let file = path.to_string_lossy();
+    let low = file.strip_prefix(home).unwrap_or(&file).to_lowercase();
+    PRIVATE.iter().any(|w| low.contains(w))
+}
+
 const CODE_FOLDERS: [&str; 5] = ["code", "developer", "repos", "github", "src"];
 const EXPORT_FOLDERS: [&str; 2] = ["exports", "takeout"];
 const MONTHS: [&str; 12] = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
@@ -271,8 +277,7 @@ pub fn build(all: &[(Source, Vec<Piece>)], home: &str) -> Catalog {
         }
         let trail: Vec<String> = dirs.iter().skip(if dirs.len() > 1 && matches!(dirs[0], "Documents" | "Downloads" | "Desktop") { 2 } else { 1 }).map(|d| d.to_string()).collect();
         let name = path.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_default();
-        let low = rel.to_lowercase();
-        let private = PRIVATE.iter().any(|w| low.contains(w));
+        let private = is_private(path, home);
         let fy = trail.iter().rev().find_map(|d| fiscal(d)).or_else(|| fiscal(&name));
         let folder_year = trail.iter().rev().find_map(|d| loose_year(d));
         let folder_month = trail.iter().rev().find_map(|d| month_in(d).filter(|_| d.chars().count() <= 14));

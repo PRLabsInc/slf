@@ -213,7 +213,7 @@ pub fn scan_servers() -> Vec<Served> {
         out.push(Served { app: SPLASH.into(), url: format!("{splash}/v1"), model: m });
     }
     let ollama = std::env::var("SLF_OLLAMA").unwrap_or_else(|_| "http://127.0.0.1:11434".into());
-    for m in names(&format!("{ollama}/api/tags"), &|v| v["models"].as_array().into_iter().flatten().filter(|m| !m["name"].as_str().unwrap_or("").contains("embed")).filter_map(|m| m["name"].as_str().map(str::to_string)).collect()) {
+    for m in names(&format!("{ollama}/api/tags"), &|v| v["models"].as_array().into_iter().flatten().filter(|m| ollama_runs_here(m) && !m["name"].as_str().unwrap_or("").contains("embed")).filter_map(|m| m["name"].as_str().map(str::to_string)).collect()) {
         out.push(Served { app: "Ollama".into(), url: format!("{ollama}/v1"), model: m });
     }
     for m in names("http://127.0.0.1:1234/v1/models", &ids) {
@@ -223,6 +223,20 @@ pub fn scan_servers() -> Vec<Served> {
         *g = out.clone();
     }
     out
+}
+
+pub fn runs_elsewhere(url: &str, model: &str) -> bool {
+    let host = url.split("://").last().unwrap_or(url).split('/').next().unwrap_or_default();
+    let name = host.rsplit_once(':').filter(|(_, port)| port.chars().all(|c| c.is_ascii_digit())).map_or(host, |(h, _)| h);
+    !matches!(name, "127.0.0.1" | "localhost" | "[::1]") || in_ollama_cloud(model)
+}
+
+fn in_ollama_cloud(model: &str) -> bool {
+    model.ends_with(":cloud") || model.ends_with("-cloud")
+}
+
+fn ollama_runs_here(m: &serde_json::Value) -> bool {
+    m["remote_host"].as_str().is_none_or(str::is_empty) && !in_ollama_cloud(m["name"].as_str().unwrap_or_default())
 }
 
 pub fn billions(name: &str) -> f32 {
@@ -349,5 +363,17 @@ mod tests {
         assert_eq!(params_hint("gemma-4-e4b-it-4bit"), "4B");
         assert_eq!(from_name("mlx-community/Some-Model-1B").map(|f| f.id), Some("mlx-community/Some-Model-1B".into()));
         assert!(from_name("not a name").is_none());
+    }
+
+    #[test]
+    fn models_outside_this_mac_are_told_apart() {
+        for (url, model) in [("http://127.0.0.1:11434/v1", "llama3.1:8b"), ("http://localhost:1234/v1", "qwen"), ("http://[::1]:8000/v1", "qwen"), ("http://localhost", "qwen")] {
+            assert!(!runs_elsewhere(url, model), "{url} {model}");
+        }
+        for (url, model) in [("https://api.openai.com/v1", "gpt"), ("http://192.168.1.4:11434/v1", "qwen"), ("http://localhost.example.com/v1", "qwen"), ("http://127.0.0.1:11434/v1", "qwen3-coder:480b-cloud"), ("http://127.0.0.1:11434/v1", "glm-5:cloud")] {
+            assert!(runs_elsewhere(url, model), "{url} {model}");
+        }
+        assert!(ollama_runs_here(&serde_json::json!({"name": "llama3.1:8b"})));
+        assert!(!ollama_runs_here(&serde_json::json!({"name": "mine", "remote_host": "https://ollama.com:443"})));
     }
 }

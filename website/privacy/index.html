@@ -27,7 +27,7 @@
   <main id="main" class="legal">
     <div class="wrap">
       <h1>Privacy policy</h1>
-      <p class="small">Last updated December 18, 2026</p>
+      <p class="small">Last updated December 22, 2026</p>
       <p class="lead">slf learns from the most personal things you write, so here is exactly what stays on your Mac, and what little leaves it.</p>
       <h2>The short version</h2>
       <ul>
@@ -44,9 +44,9 @@
       <p>slf is made by prlabs, Inc. (“prlabs”, “we”, “us”). This policy covers the slf Mac app and the slf website.</p>
 
       <h2>What stays on your Mac</h2>
-      <p>slf reads only the sources you turn on: sent Mail, sent Messages, Apple Notes, folders you pick (including PDFs, Word files and scans), ChatGPT and Claude exports you add, Voice Memos and Screenshots. Voice Memos are transcribed and screenshots are read on your Mac.</p>
+      <p>slf reads only the sources you turn on: Mail and Messages you sent, with the messages you were answering and the ones waiting for a reply, Apple Notes, folders you pick (including PDFs, Word files and scans), ChatGPT and Claude exports you add, Voice Memos and Screenshots. Voice Memos are transcribed and screenshots are read on your Mac. Unless you attach it to a chat yourself, slf never opens a file whose name or folder says password, passphrase, credentials, secrets, private key or recovery, and keeps only its name.</p>
       <p>From these, slf trains a model on your Mac and keeps what it learned there. Your writing, your questions, its answers, its drafts, your edits and the trained model are stored only on your Mac. We cannot see them, and slf never sends them to us. It sends them to no one else either, unless you add your own API key, as described below.</p>
-      <p>What slf read shows you every document it read and the facts it kept. You can delete any part of it, or remove everything, at any time.</p>
+      <p>What slf read shows you every document it read and the facts it kept. Turn off a source and slf deletes what it read from it, facts included. The voice model keeps what it learned until the next training.</p>
 
       <h2>What sends replies</h2>
       <p>slf is not a mailbox. It lists who is waiting on a reply and drafts one. When you choose to send, the message goes out through Apple’s Mail or Messages app, the same way it would if you had typed it there. slf never sends anything on its own.</p>
@@ -59,7 +59,7 @@
       </ul>
       <p>Two more happen only when you choose them.</p>
       <ul>
-        <li><b>Your own API key.</b> If you add a key for an outside AI service in Settings, slf sends your question and the passages it found for it to that service, under that service’s terms. Without a key, this never happens. The key is stored in your Mac’s Keychain.</li>
+        <li><b>Your own API key.</b> If you add a key for an outside AI service in Settings, slf sends that service your question or draft request, your name, the earlier messages in that chat, anything you attach, and the passages, facts and calendar entries it found for it. For a draft it also sends the message you are answering and examples of your past messages, with what they replied to. That service’s terms then apply. Going through your documents to note the facts in them always happens on your Mac. Without a key, this never happens. The key is stored in your Mac’s Keychain.</li>
         <li><b>Links you paste.</b> If you paste a web link into chat, slf fetches that page so it can read it.</li>
       </ul>
       <p>The app’s source code is public at <a href="https://github.com/PRLabsInc/slf">github.com/PRLabsInc/slf</a>, so these statements can be checked.</p>
@@ -81,7 +81,7 @@
 
       <h2>Your choices</h2>
       <ul>
-        <li>Turn any source on or off in slf, and delete what it read in What slf read.</li>
+        <li>Turn any source on or off in slf. Turning one off deletes what slf read from it.</li>
         <li>Ask us for a copy of the data we hold about you, or to correct or delete it, through <a href="https://prlabs.si/?topic=slf#contact">the contact form on prlabs.si</a>.</li>
       </ul>
       <p>Depending on where you live, you may have further rights under laws such as the GDPR or the CCPA, including the right to complain to your data protection authority. We honor these requests wherever you are.</p>

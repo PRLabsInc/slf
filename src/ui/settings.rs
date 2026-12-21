@@ -231,7 +231,7 @@ impl Slf {
         let how_writes = div().flex().flex_col().gap(px(10.)).child(self.models_card(false, cx)).child(languages);
         let total = self.snap.total();
         let lead = if total == 0 {
-            "slf becomes your own AI by learning from what you wrote. Choose what it learns from. Everything stays on this Mac.".to_string()
+            "slf becomes your own AI by learning from what you wrote. Choose what it learns from. All learning happens on this Mac.".to_string()
         } else {
             format!("slf has read {} passages from your messages, mail and files. Choose what it reads and how it writes for you.", slf::writing::count(self.snap.read() as u64))
         };
@@ -243,13 +243,13 @@ impl Slf {
                 .flex_col()
                 .child(div().flex().flex_col().gap(px(6.)).pb(px(8.)).child(parts::hero("Settings")).child(parts::lead(lead)))
                 .children(self.notice_line().map(|n| div().pt(px(8.)).child(n)))
-                .child(section("What slf learns from", "Your messages, mail, notes and files. All of it stays on this Mac.", sources))
+                .child(section("What slf learns from", "Your messages, mail, notes and files. slf reads and learns from them on this Mac.", sources))
                 .child(section("How slf learns", "Training runs on this Mac and never slows you down.", how_learns))
                 .child(section("How slf writes", "Replies, answers and drafts in your voice.", how_writes))
                 .child(section("How much of this Mac slf may use", "Set a ceiling, like you would for any heavy app.", limits))
                 .child(section("How slf looks", "Light, dark, or whatever this Mac is set to.", look_card))
                 .child(section("Use slf in any app", "Mail, Messages, Slack, anywhere you type.", any_app))
-                .child(section("Privacy", "Nothing you write leaves this Mac unless you pick an API key above.", div().flex().flex_col().gap(px(4.)).child(parts::small(format!("slf keeps everything in {}", self.data.display()))).child(parts::note("Delete a source above, or anything in What slf read, and slf forgets it at the next training.")))),
+                .child(section("Privacy", "Nothing you write leaves this Mac unless you choose an outside service above. Then your questions and drafts go to it, with the passages slf found for them.", div().flex().flex_col().gap(px(4.)).child(parts::small(format!("slf keeps everything in {}", self.data.display()))).child(parts::note("Turn off a source above and slf deletes what it read from it, facts included. Your voice model keeps what it learned until the next training.")))),
         )
         .into_any_element()
     }
@@ -405,7 +405,7 @@ impl Slf {
                             .flex_col()
                             .gap(px(6.))
                             .child(div().text_size(px(16.)).font_weight(FontWeight::MEDIUM).child("slf needs Full Disk Access to read what you sent"))
-                            .child(parts::soft("macOS keeps Mail and Messages locked until you allow it. slf only reads what you sent, never what others wrote to you, and none of it leaves this Mac.")).when(self.needs_accessibility(), |d| d.child(parts::soft("Right after, slf opens Accessibility so it can use selected text. Turn slf on there too."))),
+                            .child(parts::soft("macOS keeps Mail and Messages locked until you allow it. slf learns from what you sent. It also keeps the message you were answering, and the ones still waiting for a reply, so it can draft one. It is all kept on this Mac.")).when(self.needs_accessibility(), |d| d.child(parts::soft("Right after, slf opens Accessibility so it can use selected text. Turn slf on there too."))),
                     ),
             )
             .child(div().flex().gap(px(10.)).child(step("Step 1", "Click Open System Settings")).child(step("Step 2", "Turn on slf in the list")).child(step("Step 3", "If macOS says Quit & Reopen, either button works. slf picks up where you left off.")))

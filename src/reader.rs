@@ -125,6 +125,19 @@ pub fn merge_and_save(data: &Path, updates: &Cards) -> Result<Cards> {
     Ok(merged)
 }
 
+pub fn prune(data: &Path) -> Result<Cards> {
+    let _guard = SAVE_LOCK.lock().ok();
+    let keep: std::collections::BTreeSet<String> = crate::writing::note_paths(data).into_iter().filter(|f| !crate::writing::closed(f)).collect();
+    let mut cards = load(data);
+    let before = cards.len();
+    cards.retain(|file, card| keep.contains(file) || (card.what.is_empty() && card.lines.is_empty() && crate::writing::closed(file)));
+    if cards.len() != before {
+        write_cards(data, &cards)?;
+    }
+    crate::fts::prune(data, &keep)?;
+    Ok(cards)
+}
+
 fn write_cards(data: &Path, cards: &Cards) -> Result<()> {
     let p = path(data);
     if let Some(dir) = p.parent() {

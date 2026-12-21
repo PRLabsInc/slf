@@ -138,8 +138,13 @@ impl Slf {
             .px(px(16.))
             .py(px(14.))
             .gap(px(3.))
-            .child(div().font_weight(FontWeight::MEDIUM).child("Only update checks and model downloads you start"))
-            .child(parts::soft("No account, no analytics, no crash reports. Its only call out to prlabs, Inc. is a check for a new version. Your writing, your model and your questions never leave."));
+            .map(|d| if self.prefs.answer.leaves_mac() {
+                d.child(div().font_weight(FontWeight::MEDIUM).child(format!("What you ask goes to {}", self.prefs.answer.label())))
+                    .child(parts::soft("You chose this service in Settings. With each question or draft, slf sends it your words, your name, the earlier messages in that chat, anything you attach, and the passages, facts and calendar entries slf found for it. For drafts, it also sends the message you are answering and examples of your past messages. Your documents are still read only on this Mac. prlabs, Inc. gets only a check for a new version."))
+            } else {
+                d.child(div().font_weight(FontWeight::MEDIUM).child("Only update checks and downloads"))
+                    .child(parts::soft("No account, no analytics, no crash reports. slf checks for a new version, downloads the models and tools it runs, and opens a web link when you paste one. Your writing, your model and your questions stay on this Mac."))
+            });
         let build = update::build().map(|b| b.to_string()).unwrap_or_else(|| "Development".into());
         let fact = |name: &str, value: String, last: bool| {
             div()
@@ -194,7 +199,7 @@ impl Slf {
                         .mb(px(6.))
                         .child(gpui::svg().path("slf/logo.svg").w(px(92.)).h(px(72.)).flex_none().text_color(p.mark))
                         .child(div().text_size(px(16.)).font_weight(FontWeight::MEDIUM).child(format!("slf {}", update::version())))
-                        .child(parts::soft("Your own AI, trained on you. Everything stays on this Mac."))
+                        .child(parts::soft("Your own AI, trained on you."))
                         .child(
                             div().flex().gap(px(4.)).child(parts::soft("A product of")).child(
                                 div().id("product-of").cursor_pointer().text_size(px(13.)).text_color(p.accent).hover(|s| s.underline()).child("prlabs, Inc.").on_click(cx.listener(|_, _: &ClickEvent, _, cx| cx.open_url("https://prlabs.si"))),

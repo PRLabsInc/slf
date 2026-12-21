@@ -351,8 +351,9 @@ impl Slf {
                 },
                 _ => "Reads and answers with the largest model on this Mac; your writing style comes from the model above. Nothing leaves.".to_string(),
             },
+            Answer::Served { .. } if answer.leaves_mac() => "This model runs outside this Mac. Your drafts and questions go to it, with the passages slf found for them. slf still reads and learns only on this Mac.".to_string(),
             Answer::Served { app, .. } => format!("Runs in {app} on this Mac. Nothing leaves."),
-            Answer::Key { provider, .. } => format!("Your drafts and questions go to {}. slf still learns only on this Mac.", provider.name()),
+            Answer::Key { provider, .. } => format!("Your drafts and questions go to {}, with the passages slf found for them. slf still reads and learns only on this Mac.", provider.name()),
         };
         card = card.child(row(!self.models.answer_open).child(label("Chat & reading model", format!("{} · {answer_note}", answer.label()))).child(parts::small_button(parts::ghost("change-answer", if self.models.answer_open { "Done" } else { "Change" })).on_click(cx.listener(|app, _: &ClickEvent, _, cx| {
             app.models.answer_open = !app.models.answer_open;
@@ -428,7 +429,7 @@ impl Slf {
                     .child(providers)
                     .when(self.models.provider == Provider::Other, |d| d.child(field(&self.models.key_url, 360.)))
                     .child(div().flex().flex_wrap().gap(px(8.)).items_center().child(field(&self.models.key_model, 200.)).child(field(&self.models.key, 300.)).child(parts::small_button(parts::primary("save-key", "Save")).on_click(cx.listener(|app, _: &ClickEvent, _, cx| app.save_key(cx)))))
-                    .child(parts::note(if saved { "A key is already in your Keychain. Leave the key empty to keep it." } else { "The key goes to your macOS Keychain, never to a file. Drafts and questions go to that service; slf still learns only on this Mac." }));
+                    .child(parts::note(if saved { "A key is already in your Keychain. Leave the key empty to keep it." } else { "The key goes to your macOS Keychain, never to a file. Drafts and questions go to that service, with the passages slf found for them. slf still reads and learns only on this Mac." }));
             }
             card = card.child(body);
         }

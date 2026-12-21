@@ -276,8 +276,53 @@ pub fn save(data: &Path, kind: Kind, name: &str, path: &str, found: Vec<Piece>, 
     save_notes(data, kind, name, path, Notes { pieces: found, ..Default::default() }, at)
 }
 
+pub fn closed(file: &str) -> bool {
+    crate::catalog::is_private(Path::new(file), &home().to_string_lossy())
+}
+
+fn name_only(file: &str) -> Piece {
+    let title = Path::new(file).file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_default();
+    Piece { title, file: Some(file.to_string()), ..Default::default() }
+}
+
+fn close_private(found: Vec<Piece>) -> Vec<Piece> {
+    let mut named = std::collections::BTreeSet::new();
+    found
+        .into_iter()
+        .filter_map(|p| match p.file.as_deref().filter(|f| closed(f)) {
+            Some(f) => named.insert(f.to_string()).then(|| name_only(f)),
+            None => Some(p),
+        })
+        .collect()
+}
+
+pub fn close_private_saved(data: &Path) -> Result<bool> {
+    let mut changed = false;
+    for s in sources(data).into_iter().filter(|s| s.kind == Kind::Notes) {
+        let before = pieces(data, &s.id);
+        let after = close_private(before.clone());
+        if after == before {
+            continue;
+        }
+        write_atomic(&pieces_path(data, &s.id), &serde_json::to_vec(&after)?)?;
+        crate::store::locked(&list_path(data), || -> Result<()> {
+            let mut list = sources(data);
+            if let Some(mine) = list.iter_mut().find(|l| l.id == s.id) {
+                mine.count = after.len();
+            }
+            write_atomic(&list_path(data), &serde_json::to_vec_pretty(&list)?)
+        })??;
+        changed = true;
+    }
+    Ok(changed)
+}
+
+pub fn note_paths(data: &Path) -> std::collections::BTreeSet<String> {
+    pieces_of(data, &[Kind::Notes]).into_iter().flat_map(|(_, p)| p).filter_map(|p| p.file).collect()
+}
+
 pub fn save_notes(data: &Path, kind: Kind, name: &str, path: &str, notes: Notes, at: u64) -> Result<Source> {
-    let found = notes.pieces;
+    let found = if kind == Kind::Notes { close_private(notes.pieces) } else { notes.pieces };
     let source = Source { id: source_id(kind, path), kind, name: name.into(), path: path.into(), count: found.len(), added: at, skipped: notes.skipped, left_out: notes.left_out };
     write_atomic(&pieces_path(data, &source.id), &serde_json::to_vec(&found)?)?;
     if notes.stamps.is_empty() {
@@ -595,7 +640,7 @@ pub fn read_notes_again(root: &Path, before: &[Piece], before_stamps: &BTreeMap<
         }
     }
     let stamped: Vec<(PathBuf, String, Option<u128>)> = files.iter().map(|f| (f.clone(), f.to_string_lossy().to_string(), stamp(f))).collect();
-    let fresh: Vec<&(PathBuf, String, Option<u128>)> = stamped.iter().filter(|(_, key, st)| st.is_none() || before_stamps.get(key) != st.as_ref()).collect();
+    let fresh: Vec<&(PathBuf, String, Option<u128>)> = stamped.iter().filter(|(_, key, _)| !closed(key)).filter(|(_, key, st)| st.is_none() || before_stamps.get(key) != st.as_ref()).collect();
     let plan = if fresh.iter().any(|(f, _, _)| matches!(crate::files::type_of(f), Some(crate::files::Type::Image | crate::files::Type::Pdf))) { crate::ocr::plan(&crate::store::data_dir()) } else { Default::default() };
     let total = fresh.len();
     let done = std::sync::atomic::AtomicUsize::new(0);
@@ -643,6 +688,7 @@ pub fn read_notes_again(root: &Path, before: &[Piece], before_stamps: &BTreeMap<
                 }
                 pieces
             }
+            None if closed(key) => vec![name_only(key)],
             None => kept.remove(key).unwrap_or_default(),
         };
         if let Some(st) = st

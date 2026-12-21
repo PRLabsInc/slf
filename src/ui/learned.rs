@@ -298,7 +298,7 @@ impl Slf {
         }
         let more = (total > SHOWN).then(|| parts::faint(format!("Showing {SHOWN} of {}. Search to find the rest.", writing::count(total as u64))));
         let lead = format!(
-            "{} of {} documents read locally. Inspect how each file was summarized and filed — nothing leaves this Mac.",
+            "{} of {} documents read. slf reads documents only with a model on this Mac. See how each one was summarized and filed.",
             writing::count(read as u64),
             writing::count(catalog.docs.len() as u64),
         );

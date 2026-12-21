@@ -18,6 +18,7 @@ fn open(data: &Path) -> Result<Connection> {
     let conn = Connection::open(path(data))?;
     conn.execute_batch(
         "PRAGMA journal_mode = WAL;
+         PRAGMA secure_delete = ON;
          PRAGMA synchronous = NORMAL;
          PRAGMA temp_store = MEMORY;
          PRAGMA mmap_size = 268435456;
@@ -70,12 +71,12 @@ fn parse_kind(s: &str) -> Option<Kind> {
 
 fn sources_sig(all: &[(Source, Vec<Piece>)]) -> String {
     let inner = all.iter().map(|(s, p)| format!("{}:{}", s.id, p.len())).collect::<Vec<_>>().join("|");
-    format!("v2|{inner}")
+    format!("v3|{inner}")
 }
 
 pub fn sig_for_counts(counts: &[(String, usize)]) -> String {
     let inner = counts.iter().map(|(id, n)| format!("{id}:{n}")).collect::<Vec<_>>().join("|");
-    format!("v2|{inner}")
+    format!("v3|{inner}")
 }
 
 pub fn is_synced(data: &Path, counts: &[(String, usize)]) -> bool {
@@ -149,7 +150,46 @@ pub fn sync_sources(data: &Path, all: &[(Source, Vec<Piece>)]) -> Result<bool> {
     }
     tx.execute("INSERT OR REPLACE INTO meta (k, v) VALUES ('sources_sig', ?1)", params![sig])?;
     tx.commit()?;
+    wipe_leftovers(&conn)?;
     Ok(true)
+}
+
+pub fn rebuild_sources(data: &Path, all: &[(Source, Vec<Piece>)]) -> Result<bool> {
+    open(data)?.execute("DELETE FROM meta WHERE k = 'sources_sig'", [])?;
+    sync_sources(data, all)
+}
+
+fn wipe_leftovers(conn: &Connection) -> Result<()> {
+    conn.execute("INSERT INTO chunks_fts (chunks_fts) VALUES ('optimize')", [])?;
+    conn.query_row("PRAGMA wal_checkpoint(TRUNCATE)", [], |_| Ok(()))?;
+    Ok(())
+}
+
+pub fn prune(data: &Path, keep: &std::collections::BTreeSet<String>) -> Result<usize> {
+    if !path(data).is_file() {
+        return Ok(0);
+    }
+    let mut conn = open(data)?;
+    let has_vectors: bool = conn.query_row("SELECT count(*) FROM sqlite_master WHERE name = 'doc_vectors'", [], |r| r.get::<_, i64>(0))? > 0;
+    let mut listing = String::from("SELECT file FROM card_prints UNION SELECT file FROM chunks_fts WHERE origin = 'card'");
+    if has_vectors {
+        listing.push_str(" UNION SELECT file FROM doc_vectors");
+    }
+    let gone: Vec<String> = conn.prepare(&listing)?.query_map([], |r| r.get::<_, String>(0))?.flatten().filter(|f| !keep.contains(f)).collect();
+    if gone.is_empty() {
+        return Ok(0);
+    }
+    let tx = conn.transaction()?;
+    for file in &gone {
+        tx.execute("DELETE FROM chunks_fts WHERE origin = 'card' AND file = ?1", params![file])?;
+        tx.execute("DELETE FROM card_prints WHERE file = ?1", params![file])?;
+        if has_vectors {
+            tx.execute("DELETE FROM doc_vectors WHERE file = ?1", params![file])?;
+        }
+    }
+    tx.commit()?;
+    wipe_leftovers(&conn)?;
+    Ok(gone.len())
 }
 
 pub fn upsert_cards(data: &Path, cards: &Cards) -> Result<usize> {

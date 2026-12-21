@@ -66,6 +66,14 @@ pub enum Answer {
 }
 
 impl Answer {
+    pub fn leaves_mac(&self) -> bool {
+        match self {
+            Answer::Own => false,
+            Answer::Served { url, model, .. } => slf::models::runs_elsewhere(url, model),
+            Answer::Key { .. } => true,
+        }
+    }
+
     pub fn label(&self) -> String {
         match self {
             Answer::Own => "slf, trained on you".into(),

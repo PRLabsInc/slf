@@ -361,6 +361,11 @@ impl Slf {
         if self.knows.running.is_some() || self.training.running {
             return;
         }
+        if self.prefs.answer.leaves_mac() {
+            self.knows.error = Some("slf reads your documents only with a model on this Mac, and never sends them to an outside service to be read. Pick a model on this Mac in Settings to read the rest.".into());
+            cx.notify();
+            return;
+        }
         let has_external = self.prefs.answer != super::prefs::Answer::Own;
         if !has_external && !slf::llama::ready(&self.data) && !slf::train::installed(&self.data) {
             self.knows.error = Some("slf is still getting its model ready. Reading starts by itself when it is done.".into());
@@ -537,7 +542,10 @@ impl Slf {
                     }
                 });
                 let rest = state.into_inner().map(|st| st.pending).unwrap_or_default();
-                let final_cards = if !rest.is_empty() { reader::merge_and_save(&data, &rest).unwrap_or(cards) } else { reader::load(&data) };
+                if !rest.is_empty() {
+                    reader::merge_and_save(&data, &rest).ok();
+                }
+                let final_cards = reader::prune(&data).unwrap_or_else(|_| reader::load(&data));
                 tx.try_send(Step::Cards(Box::new(final_cards))).ok();
                 tx.try_send(Step::End).ok();
             })
@@ -1886,7 +1894,7 @@ impl Slf {
             .child(charts)
             .child(charts_two)
             .child(lower)
-            .child(parts::faint("Every number here is counted from your own writing. Nothing was sent anywhere."))
+            .child(parts::faint("Every number here is counted from your own writing. slf counted them on this Mac."))
             .into_any_element()
     }
 }

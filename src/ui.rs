@@ -223,6 +223,14 @@ impl Slf {
             updates: about::Updates::default(),
         };
         app.ensure_docs(cx);
+        let private = app.data.clone();
+        cx.spawn(async move |this, cx| {
+            let closed = cx.background_executor().spawn(async move { slf::sources::close_private_folders(&private) }).await;
+            if closed.is_ok_and(|changed| changed) {
+                this.update(cx, |app, cx| app.reload_memory(cx)).ok();
+            }
+        })
+        .detach();
         cx.on_app_quit(|_, _| {
             about::finish_on_quit();
             async {}
@@ -735,6 +743,7 @@ impl Slf {
         self.waiting_disk.remove(&spot);
         let ids = spot.ids(&self.snap.sources);
         let data = self.data.clone();
+        self.knows.stop.store(true, std::sync::atomic::Ordering::SeqCst);
         cx.spawn(async move |this, cx| {
             let said = cx
                 .background_executor()
@@ -751,11 +760,20 @@ impl Slf {
                 .await;
             this.update(cx, |app, cx| {
                 app.notice = (!said.is_empty()).then_some(said);
-                app.reload(cx);
+                app.reload_memory(cx);
             })
             .ok();
         })
         .detach();
+    }
+
+    fn reload_memory(&mut self, cx: &mut Context<Self>) {
+        self.ask.index = None;
+        self.ask.index_of.clear();
+        ask::drop_shared();
+        self.knows.loaded = false;
+        self.ensure_docs(cx);
+        self.reload(cx);
     }
 
     pub fn toggle(&mut self, spot: Spot, cx: &mut Context<Self>) {

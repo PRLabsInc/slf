@@ -79,7 +79,7 @@ impl Slf {
             return;
         }
         let pieces: Vec<slf::writing::Piece> = slf::writing::pieces_of(&self.data, &[Kind::Mail, Kind::Messages]).into_iter().flat_map(|(_, p)| p).collect();
-        if gist.is_none() && slf::reply::needs_you(&w.text, &slf::reply::facts(&pieces, &w.text)) {
+        if gist.is_none() && (self.prefs.answer.leaves_mac() || slf::reply::needs_you(&w.text, &slf::reply::facts(&pieces, &w.text))) {
             self.waiting.asked.insert(k);
             return;
         }

@@ -240,6 +240,33 @@ pub fn turn_off(data: &Path, id: &str) -> Result<String> {
         std::fs::remove_file(incoming_path(data, s.kind)).ok();
         std::fs::remove_file(cursor_path(data)).ok();
     }
+    forget_copies(data)?;
+    voice::clear_check(data);
+    Ok(match gone {
+        Some(s) => format!("Removed {} from slf, and the facts taken from them. Train again to leave them out of your model.", s.found()),
+        None => "Nothing to remove".into(),
+    })
+}
+
+pub fn close_private_folders(data: &Path) -> Result<bool> {
+    let mark = writing::dir(data).join("private-closed");
+    if mark.is_file() || !writing::dir(data).is_dir() {
+        return Ok(false);
+    }
+    let changed = writing::close_private_saved(data)?;
+    if changed {
+        forget_copies(data)?;
+    }
+    std::fs::write(mark, "1")?;
+    Ok(changed)
+}
+
+fn forget_copies(data: &Path) -> Result<()> {
+    std::fs::remove_file(data.join("profile").join("catalog.json")).ok();
+    if crate::fts::path(data).is_file() {
+        crate::fts::rebuild_sources(data, &writing::all_pieces(data))?;
+    }
+    crate::reader::prune(data)?;
     let root = train::training_root(data);
     std::fs::remove_dir_all(train::snapshots_dir(&root, voice::TASK)).ok();
     for run in voice::runs(&root) {
@@ -249,11 +276,7 @@ pub fn turn_off(data: &Path, id: &str) -> Result<String> {
             }
         }
     }
-    voice::clear_check(data);
-    Ok(match gone {
-        Some(s) => format!("Removed {} from slf. Train again to leave them out of your model.", s.found()),
-        None => "Nothing to remove".into(),
-    })
+    Ok(())
 }
 
 pub fn by_month(sources: &[(Source, Vec<Piece>)]) -> BTreeMap<Kind, BTreeMap<String, u32>> {
@@ -537,7 +560,7 @@ mod tests {
             std::fs::write(folder.join(name), "{\"prompt\":\"A message I sent to someone.\"}\n").unwrap();
         }
         voice::save_check(&data, &voice::Check { run: run.id.clone(), picks: vec![0], knows: None }).unwrap();
-        assert_eq!(turn_off(&data, &s.id).unwrap(), "Removed 1 message you sent from slf. Train again to leave them out of your model.");
+        assert_eq!(turn_off(&data, &s.id).unwrap(), "Removed 1 message you sent from slf, and the facts taken from them. Train again to leave them out of your model.");
         assert!(writing::sources(&data).is_empty());
         assert!(writing::pieces(&data, &s.id).is_empty());
         assert!(!snaps.exists());
@@ -618,5 +641,85 @@ mod tests {
         assert_eq!(changed_picks_at(&all, &changed, &mail_root, &chat), vec![Pick::Mail, Pick::Messages, Pick::Folder(notes.clone())]);
         assert!(changed_picks_at(&all[..1], &[notes.join("a.md")], &mail_root, &chat).is_empty());
         std::fs::remove_dir_all(root).ok();
+    }
+
+    fn on_disk(data: &Path, word: &str) -> Vec<PathBuf> {
+        let mut found = Vec::new();
+        let mut stack = vec![data.to_path_buf()];
+        while let Some(dir) = stack.pop() {
+            for e in std::fs::read_dir(dir).unwrap().flatten() {
+                if e.path().is_dir() {
+                    stack.push(e.path());
+                } else if std::fs::read(e.path()).unwrap().windows(word.len()).any(|w| w.eq_ignore_ascii_case(word.as_bytes())) {
+                    found.push(e.path());
+                }
+            }
+        }
+        found
+    }
+
+    fn card(what: &str, print: &str) -> crate::reader::Card {
+        crate::reader::Card { what: what.into(), lines: vec![format!("{what} on 4 March 2027")], print: print.into(), at: 1 }
+    }
+
+    #[test]
+    fn turning_a_source_off_leaves_no_fact_behind() {
+        let data = scratch("facts-data");
+        let (gone, kept) = (scratch("facts-gone"), scratch("facts-kept"));
+        std::fs::write(gone.join("clinic.txt"), "The Quillmere clinic confirms the visit for Maya Ortiz next spring.").unwrap();
+        std::fs::write(kept.join("lease.txt"), "The Brackenholt lease for Maya Ortiz runs until next summer.").unwrap();
+        let off = read(&data, &Pick::Folder(gone.clone()), 1, &|_| {}).unwrap();
+        read(&data, &Pick::Folder(kept.clone()), 1, &|_| {}).unwrap();
+        crate::fts::sync_sources(&data, &writing::all_pieces(&data)).unwrap();
+        let file = |d: &Path, n: &str| d.join(n).to_string_lossy().to_string();
+        let cards = crate::reader::Cards::from([(file(&gone, "clinic.txt"), card("Visit to Quillmere", "a")), (file(&kept, "lease.txt"), card("Lease with Brackenholt", "b"))]);
+        crate::reader::merge_and_save(&data, &cards).unwrap();
+        assert!(!crate::fts::search(&data, "Quillmere", 5).unwrap().is_empty());
+        turn_off(&data, &off.id).unwrap();
+        assert!(crate::fts::search(&data, "Quillmere", 5).unwrap().is_empty());
+        assert!(!crate::fts::search(&data, "Brackenholt", 5).unwrap().is_empty());
+        assert_eq!(crate::reader::load(&data).len(), 1);
+        assert_eq!(on_disk(&data, "Quillmere"), Vec::<PathBuf>::new());
+        for d in [data, gone, kept] {
+            std::fs::remove_dir_all(d).ok();
+        }
+    }
+
+    #[test]
+    fn files_in_a_password_folder_are_kept_by_name_only() {
+        let data = scratch("closed-data");
+        let root = scratch("closed-root");
+        std::fs::create_dir_all(root.join("Passwords")).unwrap();
+        let secret = root.join("Passwords/cabin.txt");
+        std::fs::write(&secret, "The cabin alarm code is Wrenfield and the gate opens after the beep.").unwrap();
+        std::fs::write(root.join("trip.txt"), "Book the ferry for the morning crossing.").unwrap();
+        for _ in 0..2 {
+            let s = read(&data, &Pick::Folder(root.clone()), 1, &|_| {}).unwrap();
+            let pieces = writing::pieces(&data, &s.id);
+            let cabin: Vec<&Piece> = pieces.iter().filter(|p| p.title == "cabin").collect();
+            assert_eq!((pieces.len(), cabin.len(), cabin[0].text.as_str()), (2, 1, ""));
+        }
+        crate::fts::sync_sources(&data, &writing::all_pieces(&data)).unwrap();
+        assert!(crate::fts::search(&data, "Wrenfield", 5).unwrap().is_empty());
+        assert_eq!(on_disk(&data, "Wrenfield"), Vec::<PathBuf>::new());
+        for d in [data, root] {
+            std::fs::remove_dir_all(d).ok();
+        }
+    }
+
+    #[test]
+    fn text_an_older_version_took_from_a_password_folder_is_wiped_once() {
+        let data = scratch("closed-old");
+        let s = writing::save(&data, Kind::Notes, "Papers", "/papers", vec![Piece { text: "old".into(), title: "cabin".into(), file: Some("/papers/Passwords/cabin.txt".into()), ..Default::default() }], 1).unwrap();
+        let old = vec![Piece { text: "The alarm code is Wrenfield.".into(), title: "cabin".into(), file: Some("/papers/Passwords/cabin.txt".into()), ..Default::default() }];
+        std::fs::write(writing::dir(&data).join(format!("{}.json", s.id)), serde_json::to_vec(&old).unwrap()).unwrap();
+        crate::fts::sync_sources(&data, &[(Source { kind: Kind::Messages, ..s.clone() }, old)]).unwrap();
+        assert_eq!(crate::fts::search(&data, "Wrenfield", 5).unwrap().len(), 1);
+        assert!(close_private_folders(&data).unwrap());
+        assert!(crate::fts::search(&data, "Wrenfield", 5).unwrap().is_empty());
+        assert_eq!(on_disk(&data, "Wrenfield"), Vec::<PathBuf>::new());
+        assert_eq!(writing::pieces(&data, &s.id).len(), 1);
+        assert!(!close_private_folders(&data).unwrap());
+        std::fs::remove_dir_all(data).ok();
     }
 }

@@ -666,6 +666,15 @@ pub fn share_index(index: &Arc<Index>) {
     }
 }
 
+pub fn drop_shared() {
+    if let Ok(mut g) = READY_INDEX.lock() {
+        *g = None;
+    }
+    if let Ok(mut g) = READY_DOCS.lock() {
+        *g = None;
+    }
+}
+
 pub fn share_docs(catalog: &Arc<slf::catalog::Catalog>, tags: &Arc<Tags>) {
     if let Ok(mut g) = READY_DOCS.lock() {
         *g = Some((catalog.clone(), tags.clone()));
@@ -752,7 +761,7 @@ impl Slf {
         cx.spawn(async move |this, cx| {
             cx.background_executor()
                 .spawn(async move {
-                    let cards = slf::reader::load(&data);
+                    let cards = if fts_ok { slf::reader::load(&data) } else { slf::reader::prune(&data).unwrap_or_else(|_| slf::reader::load(&data)) };
                     if !fts_ok {
                         let all = writing::all_pieces(&data);
                         slf::fts::sync_sources(&data, &all).ok();
@@ -1339,6 +1348,7 @@ impl Slf {
         model::Model::asking(true);
         let have = self.ask.index.clone().filter(|_| self.ask.index_of == read);
         let engine = self.can_answer();
+        let reads_here = !self.prefs.answer.leaves_mac();
         if engine {
             self.model.ensure(self.data.clone(), self.prefs.base.clone());
         }
@@ -1428,7 +1438,7 @@ impl Slf {
                     let mut cards = slf::reader::load(&data);
                     let files: Vec<(String, String)> = linked.iter().map(|d| (d.file.clone(), d.title.clone())).chain(hits.iter().filter_map(|h| search_index.chunks[h.chunk].file.clone().map(|f| (f, search_index.chunks[h.chunk].title.clone())))).collect();
                     let mut fresh_cards = None;
-                    if engine {
+                    if engine && reads_here {
                         let already_in_context: std::collections::HashSet<&str> = hits
                             .iter()
                             .filter_map(|h| search_index.chunks[h.chunk].file.as_deref())

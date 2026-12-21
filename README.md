@@ -61,11 +61,13 @@ On first open slf asks what to read first: your documents, or one folder. You ca
 | :--- | :--- |
 | Folders | PDF, Word, RTF, OpenDocument, Excel, PowerPoint, EPUB, HTML, Markdown, text and CSV |
 | Scans and screenshots | Text in images and scanned PDFs, read with Tesseract on the Mac |
-| Mail | Emails you sent, from Apple Mail or another mail app's files |
-| Messages | Messages you sent |
+| Mail | Emails you sent, the ones you were answering, and those waiting for a reply, from Apple Mail or another mail app's files |
+| Messages | Messages you sent, the ones you were answering, and those waiting for a reply |
 | Notes and Obsidian | Your Apple Notes, or an Obsidian vault |
 | ChatGPT and Claude exports | Your side of the conversation from an export file |
 | Voice Memos | Your recordings, turned into text on the Mac |
+
+Unless you attach it to a chat yourself, slf never opens a file whose name or folder says password, passphrase, credentials, secrets, private key or recovery. It keeps only the file's name.
 
 macOS asks for permission the first time slf reads Mail, Messages, Notes, Calendar or Reminders. Each one is optional.
 
@@ -100,11 +102,11 @@ slf does go online for these, and only these:
 | You turn on training or voice | GitHub and the Python package index | Requests for the pinned, hash-checked tools that run on the Mac |
 | You add an OCR language | GitHub | The name of the language file |
 | You paste a link in chat | That website | A request for that page |
-| You add your own API key | OpenAI, Anthropic, OpenRouter or the address you enter | Your question and the passages used to answer it |
+| You add your own API key | OpenAI, Anthropic, OpenRouter or the address you enter | Your question or draft request, your name, the earlier messages in that chat, anything you attach, and the passages, facts and calendar entries slf found for it. For a draft, also the message you are answering and examples of your past messages, with what they replied to |
 
-The last row is off unless you add a key in Settings. A key is stored in the macOS Keychain.
+The last row is off unless you add a key in Settings. A key is stored in the macOS Keychain. Going through your documents to note the facts in them always happens with a model on the Mac, never an outside service. Ollama's cloud models are not offered.
 
-What slf read and learned is kept in `~/Library/Application Support/slf`. Delete that folder and it is gone. Models you downloaded stay in the Hugging Face or Ollama folders, and an API key stays in the Keychain until you remove it.
+What slf read and learned is kept in `~/Library/Application Support/slf`. Turn off a source and slf deletes what it read from it, facts included. The voice model keeps what it learned until the next training, and your own chats stay until you delete them. Delete the folder and everything is gone. Models you downloaded stay in the Hugging Face or Ollama folders, and an API key stays in the Keychain until you remove it.
 
 ## Models
 

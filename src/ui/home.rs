@@ -174,7 +174,7 @@ impl Slf {
             .flex()
             .items_center()
             .gap(px(16.))
-            .child(div().flex_1().min_w_0().child(parts::faint("Everything ran on this Mac. Nothing was sent to an AI company.")))
+            .child(div().flex_1().min_w_0().child(parts::faint(if self.prefs.answer.leaves_mac() { format!("What you ask goes to {}. Everything else runs on this Mac.", self.prefs.answer.label()) } else { "Everything ran on this Mac. Nothing was sent to an AI company.".to_string() })))
             .child(parts::small_button(parts::quiet("check", check_label)).on_click(cx.listener(|app, _: &ClickEvent, _, cx| app.go(Page::Insights, cx))));
         let today = slf::train::now() / 86_400;
         let lanes = super::data::series(&s.days, self.range, today);
